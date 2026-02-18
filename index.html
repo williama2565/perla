@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls Ink | Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Germania+One&display=swap" rel="stylesheet">
+
+<style>
+
+html { scroll-behavior: smooth; }
+
+:root{
+  --black:#0c0c0c;
+  --soft:#141414;
+  --gold:#c6a84b;
+  --red:#8b1e1e;
+  --white:#f5f2ea;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Germania One', cursive;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+  background:var(--soft);
+  padding:2rem;
+  text-align:center;
+  border-bottom:2px solid var(--gold);
+}
+
+header h1{
+  font-size:4rem;
+  letter-spacing:5px;
+}
+
+nav{
+  margin-top:1rem;
+}
+
+nav a{
+  color:var(--white);
+  text-decoration:none;
+  margin:0 20px;
+  font-size:1.2rem;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:var(--gold);
+  text-shadow:0 0 10px var(--gold);
+}
+
+/* HERO WITH ANIMATED GRAFFITI + SMOKE */
+
+.hero{
+  position:relative;
+  padding:9rem 2rem;
+  text-align:center;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+  url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover fixed;
+  overflow:hidden;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:200%;
+  height:200%;
+  background:url('https://i.imgur.com/8IuucQZ.png');
+  opacity:.08;
+  animation:smoke 60s linear infinite;
+}
+
+@keyframes smoke{
+  from{transform:translateX(0) translateY(0);}
+  to{transform:translateX(-20%) translateY(-10%);}
+}
+
+.hero h2{
+  position:relative;
+  font-size:3.5rem;
+}
+
+.hero span{
+  font-size:5rem;
+  color:var(--gold);
+  display:block;
+  margin-top:10px;
+}
+
+/* SECTION STYLE */
+
+section{
+  padding:6rem 2rem;
+  text-align:center;
+  background:var(--soft);
+  border-bottom:1px solid #1d1d1d;
+}
+
+.divider{
+  width:80px;
+  height:3px;
+  background:var(--gold);
+  margin:25px auto;
+  box-shadow:0 0 15px var(--gold);
+}
+
+section h2{
+  font-size:3rem;
+}
+
+section h2 span{
+  font-size:3.8rem;
+  color:var(--red);
+}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  margin-top:2rem;
+}
+
+.gallery img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  border:2px solid var(--gold);
+  transition:.4s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px var(--gold);
+}
+
+/* PRICING */
+
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:2rem;
+}
+
+.price-box{
+  border:2px solid var(--gold);
+  padding:2rem;
+}
+
+.price-box h3{
+  font-size:1.8rem;
+  margin-bottom:10px;
+}
+
+.price{
+  color:var(--gold);
+  font-size:1.5rem;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+
+button{
+  padding:12px 30px;
+  background:transparent;
+  border:2px solid var(--gold);
+  color:var(--gold);
+  font-family:inherit;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:var(--gold);
+  color:#000;
+  box-shadow:0 0 15px var(--gold);
+}
+
+/* LOGIN PORTAL */
+
+#portal{
+  display:none;
+  padding:2rem;
+  border:2px solid var(--gold);
+  margin-top:2rem;
+}
+
+input{
+  padding:10px;
+  margin:5px;
+  background:#1a1a1a;
+  border:1px solid var(--gold);
+  color:var(--white);
+}
+
+/* FOOTER */
+
+footer{
+  background:#000;
+  padding:2rem;
+  text-align:center;
+  border-top:2px solid var(--gold);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PEARLS INK</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#booking">Booking</a>
+    <a href="#login">Client Portal</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Ink With <span>Meaning</span></h2>
+</section>
+
+<!-- NEW ABOUT SECTION -->
+<section id="about">
+  <h2>About <span>Pearls Ink</span></h2>
+  <div class="divider"></div>
+  <p style="max-width:900px; margin:auto; font-size:1.4rem; line-height:1.8;">
+    Pearls Ink represents Chicano Traditional, Old School, Love, and Prison-inspired artwork 
+    rooted in culture, loyalty, devotion, and raw expression. 
+    Every piece is influenced by classic black & grey tattooing, handwritten love letters, 
+    sacred symbolism, and the storytelling style found in prison art.
+    <br><br>
+    This is more than ink — it’s identity.  
+    It’s struggle.  
+    It’s romance.  
+    It’s legacy.
+  </p>
+</section>
+
+<section id="gallery">
+  <h2>Featured <span>Artwork</span></h2>
+  <div class="divider"></div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1595433562696-3f9b7e0e3c36">
+    <img src="https://images.unsplash.com/photo-1603167820713-5a1f33d7b93a">
+    <img src="https://images.unsplash.com/photo-1602588793042-5d2f2e7e68a5">
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Size Based <span>Pricing</span></h2>
+  <div class="divider"></div>
+
+  <div class="pricing-grid">
+    <div class="price-box">
+      <h3>Small Tattoo (2-4in)</h3>
+      <div class="price">$100 Deposit</div>
+      <a href="https://buy.stripe.com/test_smallDeposit"><button>Pay Deposit</button></a>
+    </div>
+
+    <div class="price-box">
+      <h3>Medium Tattoo (5-8in)</h3>
+      <div class="price">$200 Deposit</div>
+      <a href="https://buy.stripe.com/test_mediumDeposit"><button>Pay Deposit</button></a>
+    </div>
+
+    <div class="price-box">
+      <h3>Large Tattoo (9in+)</h3>
+      <div class="price">$300 Deposit</div>
+      <a href="https://buy.stripe.com/test_largeDeposit"><button>Pay Deposit</button></a>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Book <span>Appointment</span></h2>
+  <div class="divider"></div>
+  <iframe src="https://calendly.com/yourusername"
+          width="100%" height="600"
+          frameborder="0"></iframe>
+</section>
+
+<section id="login">
+  <h2>Client <span>Portal</span></h2>
+  <div class="divider"></div>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <div id="portal">
+    <h3>Private Client Area</h3>
+    <p>Here you can view your custom design drafts and appointment details.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Pearls Ink — Studio
+</footer>
+
+<script>
+function login(){
+  const user=document.getElementById("username").value;
+  const pass=document.getElementById("password").value;
+
+  if(user==="client" && pass==="ink123"){
+    document.getElementById("portal").style.display="block";
+  } else{
+    alert("Incorrect login");
+  }
+}
+</script>
+
+</body>
+</html>
